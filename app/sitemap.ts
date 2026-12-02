@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { business } from "@/data/business";
 import { categories, categoryHref } from "@/data/categories";
 import { galleryFor } from "@/data/gallery";
+import { images } from "@/data/images";
 
 /** Bump when page content changes meaningfully, so crawlers revisit. */
 const LAST_UPDATED = new Date("2026-11-18");
@@ -15,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_UPDATED,
       changeFrequency: "monthly",
       priority: 1,
-      images: [abs("/assets/hero/hero.jpg"), abs("/assets/store/store.jpg"), abs("/assets/bridal/bridal-banner.jpg")],
+      images: [...images.heroSlides.map((h) => abs(h.src)), abs("/assets/store/store.jpg")],
     },
     ...categories.map((c) => ({
       url: abs(categoryHref(c.id)),

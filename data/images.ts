@@ -8,29 +8,57 @@ import type { L } from "@/lib/lang";
 export type SiteImage = { src: string; alt: L };
 
 export const images = {
-  hero: {
-    src: "/assets/hero/hero.jpg",
-    alt: { mr: "रेशमी साडीवर परिधान केलेला पारंपरिक सोन्याचा पेंडंट हार", en: "Traditional gold pendant necklace worn with a silk sari" },
-  },
-  about: {
-    src: "/assets/about/about.jpg",
-    alt: { mr: "लाल पेहरावात पारंपरिक सोन्याचे दागिने परिधान केलेली वधू", en: "Bride in red wearing full traditional gold jewellery" },
-  },
-  bridalBanner: {
-    src: "/assets/bridal/bridal-banner.jpg",
-    alt: { mr: "लाल-सोनेरी पेहरावात पारंपरिक दागिने परिधान केलेली वधू", en: "Indian bride in red and gold wearing traditional bridal jewellery" },
+  /**
+   * Homepage carousel banners. The headline and button are drawn into each image,
+   * so `alt` repeats that text for screen readers and search engines.
+   */
+  heroSlides: [
+    {
+      src: "/assets/hero/hero-traditional.jpg",
+      /** Portrait version shown on phones. */
+      mobileSrc: "/assets/hero/hero-traditional-mobile.jpg",
+      href: "/collections/traditional",
+      alt: {
+        mr: "मराठमोळ्या साजाचा अस्सल वारसा: परंपरेचा साज, सौंदर्याची खास ओळख. पारंपरिक सोन्याचे दागिने परिधान केलेली हसरी स्त्री.",
+        en: "Authentic Maharashtrian heritage jewellery: a smiling woman in a green saree wearing a traditional gold necklace set.",
+      },
+    },
+    {
+      src: "/assets/hero/hero-gold-collection.jpg",
+      /** Portrait version shown on phones. */
+      mobileSrc: "/assets/hero/hero-gold-collection-mobile.jpg",
+      href: "/collections",
+      alt: {
+        mr: "सुवर्ण दागिन्यांचा अद्वितीय संग्रह: परंपरा आणि सौंदर्य यांचा सुंदर संगम. लक्ष्मी नक्षीचा टेम्पल हार आणि झुमके.",
+        en: "A unique collection of gold jewellery: a Lakshmi temple necklace with matching jhumkas on cream silk.",
+      },
+    },
+    {
+      src: "/assets/hero/hero-premium.jpg",
+      /** Portrait version shown on phones. */
+      mobileSrc: "/assets/hero/hero-premium-mobile.jpg",
+      href: "/collections/wedding",
+      alt: {
+        mr: "परंपरेची शान, सौंदर्याची खाण: प्रीमियम ज्वेलरी संग्रह. टेम्पल हार, झुमके आणि कडे परिधान केलेली स्त्री.",
+        en: "Premium jewellery collection: a woman in a maroon silk saree wearing a temple necklace, jhumkas and a kada.",
+      },
+    },
+  ],
+  /**
+   * Homepage "वधूचे दागिने" banner artwork (text and buttons are drawn in):
+   * portrait on phones, wide from 640px up.
+   */
+  bridal: {
+    src: "/assets/bridal/bridal-wide.jpg",
+    mobileSrc: "/assets/bridal/bridal-mobile.jpg",
+    alt: {
+      mr: "वैभवाचे दागिने: कायम स्मरणात राहणाऱ्या क्षणांसाठी. लग्नाच्या प्रत्येक विधीला शोभेल असा पारंपरिक साज, तुमच्या आयुष्यातील सर्वात सुंदर दिवसासाठी. कुंदनचा हार आणि कानातले परिधान केलेली स्त्री.",
+      en: "Bridal jewellery for moments to remember forever: a woman in a gold saree wearing a kundan necklace and earrings.",
+    },
   },
   store: {
     src: "/assets/store/store.jpg",
     alt: { mr: "दुकानात मांडलेली सोन्याची कडी आणि कानातले", en: "Gold bracelets and earrings on a display counter" },
-  },
-  /** Third homepage banner slide. */
-  heroTraditional: {
-    src: "/assets/collections/maharashtrian.jpg",
-    alt: {
-      mr: "नथ आणि हिरव्या बांगड्यांसह पारंपरिक साडीतील महाराष्ट्रीय वधू",
-      en: "Maharashtrian bride in a traditional saree with a nath and green bangles",
-    },
   },
   /** Homepage "Pandit Collections" mosaic tiles (keys are category ids). */
   mosaic: {
@@ -51,4 +79,4 @@ export const images = {
     { src: "/assets/featured/featured-3.jpg", alt: { mr: "बांगड्या आणि कानातल्यांसह सोन्याच्या हाराचा सेट", en: "Gold necklace set with bangles and earrings" } },
     { src: "/assets/featured/featured-4.jpg", alt: { mr: "नथ आणि पोल्की चोकर परिधान केलेली वधू", en: "Bride wearing a traditional nath and a polki choker" } },
   ],
-} satisfies Record<string, SiteImage | SiteImage[] | Record<string, SiteImage>>;
+} satisfies Record<string, SiteImage | (SiteImage & { mobileSrc: string }) | SiteImage[] | Record<string, SiteImage> | (SiteImage & { href: string; mobileSrc: string })[]>;

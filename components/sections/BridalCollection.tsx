@@ -1,67 +1,60 @@
 "use client";
 
-import Image from "next/image";
-import Reveal from "@/components/ui/Reveal";
-import Button from "@/components/ui/Button";
-import Ornament from "@/components/ui/Ornament";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { Vine } from "@/components/ui/BannerArt";
+import { getImageProps } from "next/image";
+import Link from "next/link";
 import { content } from "@/data/content";
 import { images } from "@/data/images";
-import { whatsappLink } from "@/data/business";
+import { whatsappLink, extProps } from "@/data/business";
 import { useLang } from "@/lib/i18n";
 
 /**
- * Bridal banner: the one dark moment mid-page. Copy on purple velvet on the left,
- * the bride on the right melting into the velvet (on phones the photo sits on top).
+ * Where the two buttons sit inside each artwork, in percent of the image
+ * (left, top, width, height). Real links are laid exactly over them.
+ */
+const HOTSPOTS = {
+  mobile: { cta: [22, 87, 55, 7.6], wa: [23, 94.4, 53, 5.6] },
+  wide: { cta: [9.6, 75.2, 22.6, 13], wa: [33, 75.6, 20.6, 12.2] },
+} as const;
+
+const box = ([l, t, w, h]: readonly number[]) => ({ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` });
+
+/**
+ * Bridal banner: finished artwork with the headline and both buttons drawn in.
+ * Phones get the portrait version, 640px and up the wide one. The drawn buttons
+ * are made clickable with transparent links (with readable labels) placed over them.
  */
 export default function BridalCollection() {
   const { lang } = useLang();
   const t = content[lang];
+  const img = images.bridal;
+  const common = { alt: img.alt[lang], sizes: "100vw", quality: 88, fill: true };
+  const {
+    props: { srcSet: wide },
+  } = getImageProps({ ...common, src: img.src });
+  const {
+    props: { srcSet: tall, ...rest },
+  } = getImageProps({ ...common, src: img.mobileSrc });
+  const wa = whatsappLink(t.wa.bridal);
+  const hot = "absolute rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft";
+
   return (
-    <section
-      aria-labelledby="bridal-title"
-      className="bg-velvet relative isolate overflow-hidden text-ivory"
-    >
-      <div className="relative lg:min-h-[40rem]">
-        <div className="fade-b lg:fade-l relative h-[26rem] overflow-hidden sm:h-[34rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%]">
-          <Image
-            src={images.about.src}
-            alt={images.about.alt[lang]}
-            fill
-            quality={85}
-            sizes="(min-width: 768px) 56vw, 100vw"
-            className="object-cover object-[50%_18%]"
-          />
-        </div>
-        <Vine className="absolute top-4 left-4 hidden w-44 opacity-55 lg:block" />
-        <Vine className="absolute bottom-4 left-4 hidden w-36 -scale-y-100 opacity-35 lg:block" />
-        <div className="container-lux relative -mt-24 pb-16 lg:mt-0 lg:flex lg:min-h-[40rem] lg:items-center lg:py-20">
-          <Reveal className="mx-auto flex max-w-lg flex-col items-center text-center lg:mx-0 lg:w-[44%] lg:max-w-none">
-            <p className="text-sm font-semibold tracking-wide text-gold-soft sm:text-base">
-              {t.bridal.eyebrow}
-            </p>
-            <h2 id="bridal-title" className="t-banner mt-3">
-              <span className="text-ivory-gold">{t.bridal.titleLead}</span>{" "}
-              <br />
-              <span className="text-shine">{t.bridal.titleAccent}</span>
-            </h2>
-            <Ornament tone="light" className="mt-5" />
-            <p className="t-lead mt-5 text-ivory/85">{t.bridal.description}</p>
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Button href="/collections/wedding" variant="gold" arrow>
-                {t.bridal.cta}
-              </Button>
-              <Button
-                href={whatsappLink(t.wa.bridal)}
-                variant="outline-light"
-                icon={<WhatsAppIcon className="size-4" />}
-              >
-                {t.hero.whatsapp}
-              </Button>
-            </div>
-          </Reveal>
-        </div>
+    <section aria-labelledby="bridal-title" className="relative isolate bg-[#3a1a5c]">
+      <h2 id="bridal-title" className="sr-only">
+        {t.bridal.eyebrow}: {t.bridal.titleLead} {t.bridal.titleAccent}
+      </h2>
+      <div className="relative mx-auto aspect-[461/767] w-full max-w-xl sm:aspect-[1578/767] sm:max-w-none">
+        <picture>
+          <source media="(min-width: 640px)" srcSet={wide} sizes="100vw" />
+          {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
+          <img {...rest} srcSet={tall} className="absolute inset-0 size-full object-cover" />
+        </picture>
+
+        {/* Phones: links over the drawn buttons of the portrait artwork */}
+        <Link href="/collections/wedding" aria-label={t.bridal.cta} className={`${hot} sm:hidden`} style={box(HOTSPOTS.mobile.cta)} />
+        <a href={wa} {...extProps(wa)} aria-label={t.hero.whatsapp} className={`${hot} sm:hidden`} style={box(HOTSPOTS.mobile.wa)} />
+        {/* 640px and up: links over the drawn buttons of the wide artwork */}
+        <Link href="/collections/wedding" aria-label={t.bridal.cta} className={`${hot} hidden sm:block`} style={box(HOTSPOTS.wide.cta)} />
+        <a href={wa} {...extProps(wa)} aria-label={t.hero.whatsapp} className={`${hot} hidden sm:block`} style={box(HOTSPOTS.wide.wa)} />
       </div>
     </section>
   );

@@ -48,7 +48,7 @@ function storeNode(): Node {
     alternateName: [b.name.mr, `Shree ${b.name.en}`, `${b.name.en} ${b.city.en}`],
     url: `${site}/`,
     logo: { "@type": "ImageObject", "@id": ids.logo, url: abs(b.logo), width: 512, height: 512 },
-    image: [abs("/assets/hero/hero.jpg"), abs("/assets/store/store.jpg"), abs("/assets/social/share.jpg")],
+    image: [abs("/assets/hero/hero-traditional.jpg"), abs("/assets/store/store.jpg"), abs("/assets/social/share.jpg")],
     description:
       `${b.name.en} is a traditional gold jewellery shop in ${b.city.en}, ${b.state.en}, India, ` +
       `offering gold necklaces, mangalsutra, bangles, earrings, rings, chains, bridal jewellery and ` +
